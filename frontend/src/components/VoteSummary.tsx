@@ -7,8 +7,8 @@ interface Props {
 }
 
 const TONE: Record<VoteValue, string> = {
-  2: "text-accent",
-  1: "text-positive",
+  2: "text-positive",
+  1: "text-accent",
   [-1]: "text-negative",
 };
 

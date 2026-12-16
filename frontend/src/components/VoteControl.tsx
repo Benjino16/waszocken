@@ -11,8 +11,8 @@ interface Props {
 
 const OPTIONS: { value: VoteValue; label: string; active: string }[] = [
   { value: -1, label: "Thumbs down", active: "bg-negative-soft text-negative" },
-  { value: 1, label: "Thumbs up", active: "bg-positive-soft text-positive" },
-  { value: 2, label: "Double thumbs up", active: "bg-accent-soft text-accent" },
+  { value: 1, label: "Thumbs up", active: "bg-accent-soft text-accent" },
+  { value: 2, label: "Double thumbs up", active: "bg-positive-soft text-positive" },
 ];
 
 export function VoteControl({ value, disabled = false, onChange }: Props) {

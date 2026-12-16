@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT o.entry_id, o.member_id\n         FROM ownerships o JOIN entries e ON e.id = o.entry_id\n         WHERE e.list_id = ? AND e.removed_at IS NULL\n         ORDER BY o.entry_id, o.member_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "entry_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "ownerships",
+            "name": "entry_id"
+          }
+        }
+      },
+      {
+        "name": "member_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "ownerships",
+            "name": "member_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "84f041d8d8746c2aaaf4e06fad7bec4cf9c96b2801583c906cf782ba7526706f"
+}

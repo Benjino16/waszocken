@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM votes\n         WHERE entry_id = ?2 AND member_id = ?3\n           AND EXISTS (SELECT 1 FROM entries\n                       WHERE id = ?2 AND list_id = ?1\n                         AND removed_at IS NULL AND played_at IS NULL)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "927013c10e50d4c84d122dba46e52102f862b031c2062fd3b595ba26cb34712a"
+}

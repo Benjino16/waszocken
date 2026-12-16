@@ -1,0 +1,98 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT e.id AS entry_id, p.currency, p.final_cents, p.initial_cents,\n                p.discount_percent, p.is_free AS \"is_free: bool\", p.fetched_at\n         FROM entries e\n         JOIN lists l ON l.id = e.list_id\n         JOIN game_prices p\n           ON p.provider = e.provider AND p.external_id = e.external_id AND p.region = l.region\n         WHERE e.list_id = ? AND e.removed_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "entry_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "currency",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_prices",
+            "name": "currency"
+          }
+        }
+      },
+      {
+        "name": "final_cents",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_prices",
+            "name": "final_cents"
+          }
+        }
+      },
+      {
+        "name": "initial_cents",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_prices",
+            "name": "initial_cents"
+          }
+        }
+      },
+      {
+        "name": "discount_percent",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_prices",
+            "name": "discount_percent"
+          }
+        }
+      },
+      {
+        "name": "is_free: bool",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_prices",
+            "name": "is_free"
+          }
+        }
+      },
+      {
+        "name": "fetched_at",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_prices",
+            "name": "fetched_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "39699f7bdfbdad085c7018d6c78867a8b165228c6e43ed809c0e515b24736194"
+}

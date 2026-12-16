@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO game_prices\n           (provider, external_id, region, currency, final_cents, initial_cents,\n            discount_percent, is_free, fetched_at)\n         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)\n         ON CONFLICT (provider, external_id, region) DO UPDATE SET\n           currency = excluded.currency,\n           final_cents = excluded.final_cents,\n           initial_cents = excluded.initial_cents,\n           discount_percent = excluded.discount_percent,\n           is_free = excluded.is_free,\n           fetched_at = excluded.fetched_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "caccf7405f31c6ef583af89f7ce45c69d30e69521e7c49eeaac7cd9af651b9c0"
+}

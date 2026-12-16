@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM ownerships\n         WHERE entry_id = ?2 AND member_id = ?3\n           AND EXISTS (SELECT 1 FROM entries\n                       WHERE id = ?2 AND list_id = ?1 AND removed_at IS NULL)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "f824b15c4b1e6f3fbbdef947fe6817f9997edf4fb2be22684ca5dbb47c8647bf"
+}

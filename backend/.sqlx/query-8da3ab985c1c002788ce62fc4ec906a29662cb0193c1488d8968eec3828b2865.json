@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO votes (entry_id, member_id, value)\n         SELECT ?2, ?3, ?4\n         WHERE EXISTS (SELECT 1 FROM entries\n                       WHERE id = ?2 AND list_id = ?1\n                         AND removed_at IS NULL AND played_at IS NULL)\n           AND EXISTS (SELECT 1 FROM members WHERE id = ?3 AND list_id = ?1)\n         ON CONFLICT (entry_id, member_id)\n         DO UPDATE SET value = excluded.value, updated_at = unixepoch()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "8da3ab985c1c002788ce62fc4ec906a29662cb0193c1488d8968eec3828b2865"
+}

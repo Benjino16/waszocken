@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO ownerships (entry_id, member_id)\n         SELECT ?2, ?3\n         WHERE EXISTS (SELECT 1 FROM entries\n                       WHERE id = ?2 AND list_id = ?1 AND removed_at IS NULL)\n           AND EXISTS (SELECT 1 FROM members WHERE id = ?3 AND list_id = ?1)\n         ON CONFLICT (entry_id, member_id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "8f4a5219dfc767ba83846481da621402bc151012438b4ffe322324d161fe4d2c"
+}

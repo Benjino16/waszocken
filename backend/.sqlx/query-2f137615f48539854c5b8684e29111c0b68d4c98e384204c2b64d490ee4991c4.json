@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM game_prices AS p WHERE NOT EXISTS (\n           SELECT 1 FROM entries e JOIN lists l ON l.id = e.list_id\n           WHERE e.provider = p.provider AND e.external_id = p.external_id\n             AND e.removed_at IS NULL AND l.region = p.region)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "2f137615f48539854c5b8684e29111c0b68d4c98e384204c2b64d490ee4991c4"
+}

@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT v.entry_id, v.member_id, v.value\n         FROM votes v JOIN entries e ON e.id = v.entry_id\n         WHERE e.list_id = ? AND e.removed_at IS NULL\n         ORDER BY v.entry_id, v.member_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "entry_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "votes",
+            "name": "entry_id"
+          }
+        }
+      },
+      {
+        "name": "member_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "votes",
+            "name": "member_id"
+          }
+        }
+      },
+      {
+        "name": "value",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "votes",
+            "name": "value"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "03b05ac5dde4cff10977405438884e154b1e12b13a6d69111cb47585ef648593"
+}

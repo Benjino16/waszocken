@@ -10,6 +10,7 @@ use tower_http::{set_header::SetResponseHeaderLayer, trace::TraceLayer};
 use crate::{
     api::{self, rate_limit::ClientIp},
     provider::GameProvider,
+    web,
     worker::price_queue::PriceQueue,
 };
 
@@ -23,6 +24,7 @@ pub struct AppState {
 pub fn router(state: AppState, client_ip_header: Option<HeaderName>) -> Router {
     Router::new()
         .nest("/api", api::router(ClientIp::new(client_ip_header)))
+        .fallback(web::fallback)
         // Invite links carry the token, so never leak the URL to other sites (NF-1).
         .layer(SetResponseHeaderLayer::overriding(
             REFERRER_POLICY,

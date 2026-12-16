@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM lists WHERE last_activity_at < ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "aeca924c3bf3c483e9db2842f3ca3dc244f8f18cf02184b8cad2c4bd42959454"
+}

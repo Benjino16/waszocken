@@ -1,0 +1,158 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO entries\n             (list_id, provider, external_id, title, title_key, cover_url, banner_url, link_url,\n              added_by_member_id)\n           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9\n           WHERE EXISTS (SELECT 1 FROM members WHERE id = ?9 AND list_id = ?1)\n           RETURNING id AS \"id!\", provider, external_id, title AS \"title!\",\n                     cover_url, banner_url, link_url, note,\n                     added_by_member_id AS added_by,\n                     added_at AS \"added_at!: DateTime<Utc>\",\n                     played_at AS \"played_at: DateTime<Utc>\",\n                     removed_at AS \"removed_at: DateTime<Utc>\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "provider",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "provider"
+          }
+        }
+      },
+      {
+        "name": "external_id",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "external_id"
+          }
+        }
+      },
+      {
+        "name": "title!",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "cover_url",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "cover_url"
+          }
+        }
+      },
+      {
+        "name": "banner_url",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "banner_url"
+          }
+        }
+      },
+      {
+        "name": "link_url",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "link_url"
+          }
+        }
+      },
+      {
+        "name": "note",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "name": "added_by",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "added_by_member_id"
+          }
+        }
+      },
+      {
+        "name": "added_at!: DateTime<Utc>",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "added_at"
+          }
+        }
+      },
+      {
+        "name": "played_at: DateTime<Utc>",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "played_at"
+          }
+        }
+      },
+      {
+        "name": "removed_at: DateTime<Utc>",
+        "ordinal": 11,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "removed_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": [
+      null,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "8e0f0619aef6b5ebdbeea4f05e4510a2cb9e671ae83935f4e09014d0d6554966"
+}

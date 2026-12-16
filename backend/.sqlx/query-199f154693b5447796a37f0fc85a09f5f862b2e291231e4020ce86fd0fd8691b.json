@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM members WHERE id = ? AND list_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "199f154693b5447796a37f0fc85a09f5f862b2e291231e4020ce86fd0fd8691b"
+}

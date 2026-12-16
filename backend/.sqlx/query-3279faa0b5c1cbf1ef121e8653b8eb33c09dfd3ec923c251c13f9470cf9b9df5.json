@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE entries SET removed_at = coalesce(removed_at, ?) WHERE id = ? AND list_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "3279faa0b5c1cbf1ef121e8653b8eb33c09dfd3ec923c251c13f9470cf9b9df5"
+}

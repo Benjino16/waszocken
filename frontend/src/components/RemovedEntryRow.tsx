@@ -11,7 +11,14 @@ interface Props {
   onRestore: () => void;
 }
 
-export function RemovedEntryRow({ title, coverUrl, removedLabel, restoring, disabled, onRestore }: Props) {
+export function RemovedEntryRow({
+  title,
+  coverUrl,
+  removedLabel,
+  restoring,
+  disabled,
+  onRestore,
+}: Props) {
   return (
     <li className="flex items-center gap-3 py-1.5">
       <GameCover title={title} src={coverUrl} className="w-16" />

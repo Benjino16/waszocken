@@ -60,9 +60,7 @@ export function useListSession(token: string) {
   const addMember = useCallback(
     async (name: string) => {
       const member = await api.createMember(token, name);
-      setMembers((current) =>
-        [...current, member].sort((a, b) => a.name.localeCompare(b.name)),
-      );
+      setMembers((current) => [...current, member].sort((a, b) => a.name.localeCompare(b.name)));
       return member;
     },
     [token],

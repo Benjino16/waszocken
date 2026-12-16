@@ -19,7 +19,13 @@ export function EntryActionList({ isManual, played, onEdit, onTogglePlayed, onRe
         onClick={onEdit}
       />
       <ActionItem
-        icon={played ? <RotateCcw className="size-[18px]" /> : <CircleCheckBig className="size-[18px]" />}
+        icon={
+          played ? (
+            <RotateCcw className="size-[18px]" />
+          ) : (
+            <CircleCheckBig className="size-[18px]" />
+          )
+        }
         label={played ? "Mark as not played" : "Mark as played"}
         hint={
           played

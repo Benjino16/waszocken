@@ -37,7 +37,9 @@ export function ListHeader({
       <div className="mx-auto flex max-w-2xl flex-col gap-3 px-4 lg:max-w-5xl pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
         <div className="flex items-center gap-2">
           <HomeButton onClick={onGoHome} iconOnly />
-          <h1 className="min-w-0 flex-1 truncate text-lg font-semibold tracking-tight">{listName}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-lg font-semibold tracking-tight">
+            {listName}
+          </h1>
 
           {/* Phones get a single menu instead, to leave room for the list name. */}
           <div className="hidden shrink-0 items-center gap-2 sm:flex">

@@ -19,9 +19,7 @@ export interface SavedList {
 
 /** What a URL points to (see lib/links.ts). */
 export type AppLocation =
-  | { kind: "home" }
-  | { kind: "invite"; token: string }
-  | { kind: "list"; localId: string };
+  { kind: "home" } | { kind: "invite"; token: string } | { kind: "list"; localId: string };
 
 /** What the app shows. */
 export type Route = { page: "home" } | { page: "list"; token: string } | { page: "unknown-list" };

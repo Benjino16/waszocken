@@ -8,7 +8,10 @@ import { useDebouncedValue } from "./useDebouncedValue";
 const PREVIEW_DEBOUNCE_MS = 400;
 
 /** State of an entry form dialog, for creating as well as editing. */
-export function useEntryForm(save: (draft: ManualEntryDraft) => Promise<void>, onSaved?: () => void) {
+export function useEntryForm(
+  save: (draft: ManualEntryDraft) => Promise<void>,
+  onSaved?: () => void,
+) {
   const [isOpen, setOpen] = useState(false);
   const [draft, setDraft] = useState<ManualEntryDraft>(EMPTY_DRAFT);
   const [submitting, setSubmitting] = useState(false);

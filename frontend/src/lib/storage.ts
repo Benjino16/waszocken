@@ -24,11 +24,16 @@ let cache: Store | null = null;
 function store(): Store {
   if (cache) return cache;
   try {
-    const parsed = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, Partial<StoredList>>;
+    const parsed = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<
+      string,
+      Partial<StoredList>
+    >;
     // Entries from before local ids (keyed by token, without one) are dropped;
     // opening the invite link again brings the list back.
     cache = Object.fromEntries(
-      Object.entries(parsed).filter((entry): entry is [string, StoredList] => typeof entry[1].token === "string"),
+      Object.entries(parsed).filter(
+        (entry): entry is [string, StoredList] => typeof entry[1].token === "string",
+      ),
     );
   } catch {
     cache = {};

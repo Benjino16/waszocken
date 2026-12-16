@@ -16,7 +16,8 @@ export function previewableUrl(value: string): string | null {
   if (!url) return null;
   try {
     const parsed = new URL(url);
-    return (parsed.protocol === "https:" || parsed.protocol === "http:") && parsed.hostname.includes(".")
+    return (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+      parsed.hostname.includes(".")
       ? parsed.href
       : null;
   } catch {

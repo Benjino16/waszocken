@@ -38,7 +38,15 @@ interface Props {
   settings: SettingsActions;
 }
 
-export function ListPage({ token, list, members, member, onSwitchMember, onGoHome, settings }: Props) {
+export function ListPage({
+  token,
+  list,
+  members,
+  member,
+  onSwitchMember,
+  onGoHome,
+  settings,
+}: Props) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { theme, step: stepTheme } = useTheme();
   const games = useEntries(token, member.id);
@@ -115,16 +123,16 @@ export function ListPage({ token, list, members, member, onSwitchMember, onGoHom
               {played.length > 0 && (
                 <>
                   <SectionTitle>Already played</SectionTitle>
-                  <ul className="flex flex-col gap-3 [overflow-anchor:none]">{played.map(renderCard)}</ul>
+                  <ul className="flex flex-col gap-3 [overflow-anchor:none]">
+                    {played.map(renderCard)}
+                  </ul>
                 </>
               )}
             </>
           )}
 
           {games.entries !== null && games.loadError && (
-            <p className="text-center text-xs text-subtle">
-              Update failed – retrying shortly.
-            </p>
+            <p className="text-center text-xs text-subtle">Update failed – retrying shortly.</p>
           )}
         </main>
 
@@ -152,7 +160,11 @@ export function ListPage({ token, list, members, member, onSwitchMember, onGoHom
         />
       </Modal>
 
-      <Modal open={actions.target !== null} title={actions.target?.title ?? ""} onClose={actions.closeMenu}>
+      <Modal
+        open={actions.target !== null}
+        title={actions.target?.title ?? ""}
+        onClose={actions.closeMenu}
+      >
         <EntryActionList
           isManual={actions.target?.provider === null}
           played={actions.target?.played_at != null}

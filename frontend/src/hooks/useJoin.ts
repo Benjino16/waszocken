@@ -3,7 +3,10 @@ import { errorMessage } from "../lib/errors";
 import type { Member } from "../types";
 
 /** The "New here?" form: creates a member and selects it. */
-export function useJoin(addMember: (name: string) => Promise<Member>, select: (id: number) => void) {
+export function useJoin(
+  addMember: (name: string) => Promise<Member>,
+  select: (id: number) => void,
+) {
   const [name, setName] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);

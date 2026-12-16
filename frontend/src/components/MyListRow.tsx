@@ -11,13 +11,21 @@ interface Props {
   onCancel: () => void;
 }
 
-export function MyListRow({ name, openedLabel, confirming, onOpen, onAskForget, onForget, onCancel }: Props) {
+export function MyListRow({
+  name,
+  openedLabel,
+  confirming,
+  onOpen,
+  onAskForget,
+  onForget,
+  onCancel,
+}: Props) {
   if (confirming) {
     return (
       <li className="my-1 flex flex-col gap-2 rounded-xl bg-negative-soft p-3">
         <p className="text-sm">
-          Remove <strong>{name ?? "this list"}</strong> from this device? The list itself stays, but you'll
-          need the invite link to open it here again.
+          Remove <strong>{name ?? "this list"}</strong> from this device? The list itself stays, but
+          you'll need the invite link to open it here again.
         </p>
         <div className="flex justify-end gap-2">
           <Button size="sm" variant="ghost" onClick={onCancel}>

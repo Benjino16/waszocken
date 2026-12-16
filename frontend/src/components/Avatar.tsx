@@ -1,6 +1,12 @@
 import { initials } from "../lib/format";
 
-export function Avatar({ name, className = "size-8 text-xs" }: { name: string; className?: string }) {
+export function Avatar({
+  name,
+  className = "size-8 text-xs",
+}: {
+  name: string;
+  className?: string;
+}) {
   return (
     <span
       aria-hidden

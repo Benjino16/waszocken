@@ -1,7 +1,13 @@
 import { Logo } from "./Logo";
 
 /** The logo as a way back to the start page (and "Your lists"). */
-export function HomeButton({ onClick, iconOnly = false }: { onClick: () => void; iconOnly?: boolean }) {
+export function HomeButton({
+  onClick,
+  iconOnly = false,
+}: {
+  onClick: () => void;
+  iconOnly?: boolean;
+}) {
   return (
     <button
       type="button"

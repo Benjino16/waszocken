@@ -13,7 +13,9 @@ export function ScoreBadge({ score }: { score: number }) {
       <span className="text-lg leading-none font-bold tabular-nums">
         {score > 0 ? `+${score}` : score}
       </span>
-      <span className="mt-0.5 text-[10px] font-medium tracking-wide uppercase opacity-80">Score</span>
+      <span className="mt-0.5 text-[10px] font-medium tracking-wide uppercase opacity-80">
+        Score
+      </span>
     </div>
   );
 }

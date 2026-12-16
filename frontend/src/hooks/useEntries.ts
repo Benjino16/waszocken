@@ -120,7 +120,11 @@ export function useEntries(token: string, memberId: number) {
   );
 
   const restore = useCallback(
-    (entryId: number) => mutate((current) => current, () => api.restoreEntry(token, entryId)),
+    (entryId: number) =>
+      mutate(
+        (current) => current,
+        () => api.restoreEntry(token, entryId),
+      ),
     [mutate, token],
   );
 

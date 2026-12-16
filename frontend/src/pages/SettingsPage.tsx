@@ -106,7 +106,9 @@ export function SettingsPage({
                 key={entry.id}
                 title={entry.title}
                 coverUrl={entry.cover_url}
-                removedLabel={entry.removed_at ? `Removed on ${formatDate(entry.removed_at)}` : "Removed"}
+                removedLabel={
+                  entry.removed_at ? `Removed on ${formatDate(entry.removed_at)}` : "Removed"
+                }
                 restoring={removed.restoringId === entry.id}
                 disabled={removed.restoringId !== null}
                 onRestore={() => void removed.restore(entry.id)}

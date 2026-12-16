@@ -23,7 +23,13 @@ export function ListScreen({ token, onGoHome }: Props) {
 
   switch (session.status) {
     case "loading":
-      return <StatusScreen icon={<Spinner className="size-7" />} title="Loading list …" corner={corner} />;
+      return (
+        <StatusScreen
+          icon={<Spinner className="size-7" />}
+          title="Loading list …"
+          corner={corner}
+        />
+      );
     case "not_found":
       return (
         <StatusScreen

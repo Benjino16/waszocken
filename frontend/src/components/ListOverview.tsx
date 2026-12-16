@@ -14,7 +14,9 @@ export function ListOverview({ open, played, onSelect, framed = true }: Props) {
   return (
     <nav
       aria-label="List overview"
-      className={framed ? "rounded-2xl border border-line bg-surface p-3 shadow-card" : "-mx-2.5 -mt-2"}
+      className={
+        framed ? "rounded-2xl border border-line bg-surface p-3 shadow-card" : "-mx-2.5 -mt-2"
+      }
     >
       <div className="px-2.5 pt-1 pb-2">
         {framed && <h2 className="font-semibold">Overview</h2>}

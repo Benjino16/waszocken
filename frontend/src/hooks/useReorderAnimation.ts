@@ -18,7 +18,9 @@ export function useReorderAnimation(keys: readonly number[]) {
   // Measured while rendering, the only point where the DOM still shows the old order.
   if (order !== lastOrder.current) {
     lastOrder.current = order;
-    before.current = new Map([...nodes.current].map(([key, node]) => [key, node.getBoundingClientRect()]));
+    before.current = new Map(
+      [...nodes.current].map(([key, node]) => [key, node.getBoundingClientRect()]),
+    );
   }
 
   useLayoutEffect(() => {

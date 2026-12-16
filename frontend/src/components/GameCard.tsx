@@ -69,7 +69,11 @@ export function GameCard({ game, onVote, onToggleOwned, onOpenActions }: Props) 
       <div className="flex flex-col gap-3 p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <PriceInfo price={game.price} allOwn={game.allOwn} />
-          <OwnerCount owned={game.ownerNames.length} total={game.memberCount} ownerNames={game.ownerNames} />
+          <OwnerCount
+            owned={game.ownerNames.length}
+            total={game.memberCount}
+            ownerNames={game.ownerNames}
+          />
         </div>
 
         {/* Phones: summary in its own line below the buttons; wider: between them. */}

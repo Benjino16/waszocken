@@ -17,8 +17,8 @@ export function OwnToggle({ owned, onToggle }: Props) {
           : "border-line text-muted hover:border-accent hover:text-fg"
       }`}
     >
-      {owned ? <Check aria-hidden className="size-4" /> : <Plus aria-hidden className="size-4" />}
-      I have it
+      {owned ? <Check aria-hidden className="size-4" /> : <Plus aria-hidden className="size-4" />}I
+      have it
     </button>
   );
 }

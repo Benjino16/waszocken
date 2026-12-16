@@ -17,7 +17,11 @@ const OPTIONS: { value: VoteValue; label: string; active: string }[] = [
 
 export function VoteControl({ value, disabled = false, onChange }: Props) {
   return (
-    <div role="group" aria-label="Your vote" className="flex shrink-0 rounded-xl bg-surface-muted p-0.5">
+    <div
+      role="group"
+      aria-label="Your vote"
+      className="flex shrink-0 rounded-xl bg-surface-muted p-0.5"
+    >
       {OPTIONS.map((option) => {
         const active = option.value === value;
         return (

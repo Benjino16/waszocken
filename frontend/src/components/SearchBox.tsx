@@ -102,7 +102,9 @@ export function SearchBox({
               ))}
             </ul>
           ) : (
-            <p className="px-3 py-3 text-sm text-muted">{loading ? "Searching …" : "No games found."}</p>
+            <p className="px-3 py-3 text-sm text-muted">
+              {loading ? "Searching …" : "No games found."}
+            </p>
           )}
           <button
             type="button"

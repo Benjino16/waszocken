@@ -33,7 +33,11 @@ export function toGameCard(entry: EntryView, members: Member[], memberId: number
   };
 }
 
-function addedByLabel(addedBy: number | null, names: Map<number, string>, memberId: number): string {
+function addedByLabel(
+  addedBy: number | null,
+  names: Map<number, string>,
+  memberId: number,
+): string {
   // The backend clears added_by when the member is removed (UC-9).
   if (addedBy === null) return "Added by a former member";
   if (addedBy === memberId) return "Added by you";

@@ -11,7 +11,11 @@ export function listRemovedEntries(token: string, signal?: AbortSignal): Promise
   return request("/list/entries/removed", { token, signal });
 }
 
-export function addProviderGame(token: string, externalId: string, addedBy: number): Promise<Entry> {
+export function addProviderGame(
+  token: string,
+  externalId: string,
+  addedBy: number,
+): Promise<Entry> {
   return request("/list/entries/provider", {
     method: "POST",
     token,
@@ -19,7 +23,11 @@ export function addProviderGame(token: string, externalId: string, addedBy: numb
   });
 }
 
-export function addManualEntry(token: string, entry: NewManualEntry, addedBy: number): Promise<Entry> {
+export function addManualEntry(
+  token: string,
+  entry: NewManualEntry,
+  addedBy: number,
+): Promise<Entry> {
   return request("/list/entries/manual", {
     method: "POST",
     token,
@@ -45,7 +53,12 @@ export function restoreEntry(token: string, entryId: number): Promise<Entry> {
   return request(`/list/entries/${entryId}/restore`, { method: "POST", token });
 }
 
-export function vote(token: string, entryId: number, memberId: number, value: VoteValue): Promise<void> {
+export function vote(
+  token: string,
+  entryId: number,
+  memberId: number,
+  value: VoteValue,
+): Promise<void> {
   return request(`/list/entries/${entryId}/votes/${memberId}`, {
     method: "PUT",
     token,
@@ -57,7 +70,12 @@ export function unvote(token: string, entryId: number, memberId: number): Promis
   return request(`/list/entries/${entryId}/votes/${memberId}`, { method: "DELETE", token });
 }
 
-export function setOwned(token: string, entryId: number, memberId: number, owned: boolean): Promise<void> {
+export function setOwned(
+  token: string,
+  entryId: number,
+  memberId: number,
+  owned: boolean,
+): Promise<void> {
   return request(`/list/entries/${entryId}/owners/${memberId}`, {
     method: owned ? "PUT" : "DELETE",
     token,

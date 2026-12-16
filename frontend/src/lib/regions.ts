@@ -10,8 +10,20 @@ const FALLBACK_REGION = "US";
  * or not ISO 3166-1 codes (exceptionally reserved ones like the Canary Islands).
  */
 const EXCLUDED = new Set([
-  "EU", "EZ", "UN", "QO", "XA", "XB", "ZZ",
-  "AC", "CP", "CQ", "DG", "EA", "IC", "TA",
+  "EU",
+  "EZ",
+  "UN",
+  "QO",
+  "XA",
+  "XB",
+  "ZZ",
+  "AC",
+  "CP",
+  "CQ",
+  "DG",
+  "EA",
+  "IC",
+  "TA",
 ]);
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -53,7 +65,9 @@ export function regionName(code: string): string {
 /** All countries, plus the current one if it is not among them. */
 export function regionOptions(current: string): { code: string; label: string }[] {
   const regions = allRegions();
-  return regions.some((r) => r.code === current) ? regions : [{ code: current, label: current }, ...regions];
+  return regions.some((r) => r.code === current)
+    ? regions
+    : [{ code: current, label: current }, ...regions];
 }
 
 /** The country of the browser's preferred language, e.g. "de-AT" → AT, "de" → DE. */

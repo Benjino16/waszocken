@@ -4,6 +4,8 @@ mod domain;
 mod error;
 mod provider;
 mod repo;
+mod service;
+mod worker;
 
 use tracing_subscriber::EnvFilter;
 

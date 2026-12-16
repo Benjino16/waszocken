@@ -249,15 +249,27 @@ mod tests {
         );
         assert_eq!(
             details.cover_url.as_deref(),
-            Some("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/df65/header.jpg?t=1791544831")
+            Some(
+                "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/df65/header.jpg?t=1791544831"
+            )
         );
         assert_eq!(
             details.banner_url.as_deref(),
-            Some("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/54c4/library_hero.jpg?t=1791544831")
+            Some(
+                "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/54c4/library_hero.jpg?t=1791544831"
+            )
         );
 
-        assert_eq!(parse_details(DETAILS, "1620250").unwrap(), None, "soundtrack");
-        assert_eq!(parse_details(DETAILS, "999999999").unwrap(), None, "unknown");
+        assert_eq!(
+            parse_details(DETAILS, "1620250").unwrap(),
+            None,
+            "soundtrack"
+        );
+        assert_eq!(
+            parse_details(DETAILS, "999999999").unwrap(),
+            None,
+            "unknown"
+        );
         assert!(parse_details("<html>", "892970").is_err());
     }
 

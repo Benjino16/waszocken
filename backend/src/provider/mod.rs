@@ -8,6 +8,7 @@ use async_trait::async_trait;
 use crate::{domain::price::Price, error::AppError};
 
 pub mod mock;
+pub mod steam;
 
 /// A search hit (UC-10).
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]

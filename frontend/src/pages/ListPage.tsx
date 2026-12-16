@@ -18,6 +18,7 @@ import { useEntryActions } from "../hooks/useEntryActions";
 import { useEntryForm } from "../hooks/useEntryForm";
 import { useGameCards } from "../hooks/useGameCards";
 import { useGameSearch } from "../hooks/useGameSearch";
+import { useReorderAnimation } from "../hooks/useReorderAnimation";
 import { useScrollToGame } from "../hooks/useScrollToGame";
 import { useShareLink } from "../hooks/useShareLink";
 import { useTheme } from "../hooks/useTheme";
@@ -47,12 +48,13 @@ export function ListPage({ token, list, members, member, onSwitchMember, onGoHom
   const create = useEntryForm((draft) => games.addManual(toNewManualEntry(draft)), search.reset);
   const actions = useEntryActions(games);
   const scrollToGame = useScrollToGame();
+  const reorderRef = useReorderAnimation([...open, ...played].map((game) => game.id));
   const [overviewOpen, setOverviewOpen] = useState(false);
   const hasToast = games.actionError !== null || actions.removed !== null;
 
   const renderCard = (game: GameCardModel) => (
     // scroll-mt keeps the card clear of the sticky header when scrolled to.
-    <li key={game.id} id={gameAnchorId(game.id)} className="scroll-mt-36">
+    <li key={game.id} ref={reorderRef(game.id)} id={gameAnchorId(game.id)} className="scroll-mt-36">
       <GameCard
         game={game}
         onVote={(value) => void games.setVote(game.id, value)}
@@ -108,11 +110,12 @@ export function ListPage({ token, list, members, member, onSwitchMember, onGoHom
             <EmptyState onCreateManual={() => create.open()} />
           ) : (
             <>
-              <ul className="flex flex-col gap-3">{open.map(renderCard)}</ul>
+              {/* No scroll anchoring on the cards: the view stays put when the clicked card moves. */}
+              <ul className="flex flex-col gap-3 [overflow-anchor:none]">{open.map(renderCard)}</ul>
               {played.length > 0 && (
                 <>
                   <SectionTitle>Already played</SectionTitle>
-                  <ul className="flex flex-col gap-3">{played.map(renderCard)}</ul>
+                  <ul className="flex flex-col gap-3 [overflow-anchor:none]">{played.map(renderCard)}</ul>
                 </>
               )}
             </>

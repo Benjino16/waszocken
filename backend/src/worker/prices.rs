@@ -59,6 +59,7 @@ impl PriceWorker {
     ///
     /// Failed keys are dropped rather than re-queued: they are still missing
     /// or stale in the database, so the next list access enqueues them again.
+    /// Keys the provider left out of a successful answer wait a while first.
     pub async fn run_once(&self) -> Result<usize, ProviderError> {
         let Some((region, external_ids)) = self.queue.take_batch(BATCH_SIZE) else {
             return Ok(0);
@@ -73,6 +74,20 @@ impl PriceWorker {
         };
         if let Err(err) = self.store(&region, &prices).await {
             tracing::error!("storing prices failed: {err:#}");
+        }
+        // Not answered although the request worked: their price stays
+        // missing or stale, so without a delay every poll would ask again.
+        let unanswered: Vec<String> = external_ids
+            .iter()
+            .filter(|id| !prices.contains_key(*id))
+            .cloned()
+            .collect();
+        if !unanswered.is_empty() {
+            tracing::warn!(
+                "no price for {} games in {region}, retrying later: {unanswered:?}",
+                unanswered.len()
+            );
+            self.queue.retry_later(&region, &unanswered);
         }
         // Only now, so a poll in between does not enqueue them again.
         self.queue.finish(&region, &external_ids);
@@ -244,6 +259,35 @@ mod tests {
         assert_eq!(prices(&app, &token).await[0]["status"], "loading");
         assert_eq!(app.run_price_worker().await, 1);
         assert_eq!(prices(&app, &token).await[0]["status"], "available");
+    }
+
+    #[sqlx::test]
+    async fn unanswered_prices_are_not_fetched_on_every_poll(db: SqlitePool) {
+        let app = TestApp::new(db.clone());
+        let token = setup(&app, &["892970"]).await;
+        // A game the provider leaves out of its price answer.
+        sqlx::query(
+            "INSERT INTO entries (list_id, provider, external_id, title, title_key)
+             SELECT id, 'steam', '999', 'Unknown', 'unknown' FROM lists",
+        )
+        .execute(&db)
+        .await
+        .unwrap();
+
+        prices(&app, &token).await;
+        assert_eq!(app.run_price_worker().await, 1);
+        // Still loading, so the frontend keeps polling.
+        for _ in 0..3 {
+            assert!(
+                prices(&app, &token)
+                    .await
+                    .contains(&json!({ "status": "loading" }))
+            );
+            assert_eq!(app.run_price_worker().await, 0);
+        }
+
+        let requests = app.provider.price_requests();
+        assert_eq!(requests.len(), 1, "{requests:?}");
     }
 
     #[sqlx::test]

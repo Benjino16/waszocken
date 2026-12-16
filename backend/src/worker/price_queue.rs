@@ -1,6 +1,7 @@
 use std::{
-    collections::{BTreeSet, HashSet},
+    collections::{BTreeSet, HashMap, HashSet},
     sync::{Arc, Mutex},
+    time::{Duration, Instant},
 };
 
 use tokio::sync::Notify;
@@ -27,15 +28,22 @@ pub enum Priority {
 ///
 /// Keys are deduplicated, including ones currently being fetched, so polling
 /// clients don't cause repeated requests.
-#[derive(Clone, Default)]
+///
+/// Keys the provider did not answer are held back for a while (`retry_later`):
+/// their price stays missing or stale in the database, and without the delay
+/// every poll would enqueue them again.
+#[derive(Clone)]
 pub struct PriceQueue {
     inner: Arc<Inner>,
 }
 
-#[derive(Default)]
+/// How long a key the provider did not answer is held back.
+const RETRY_DELAY: Duration = Duration::from_secs(10 * 60);
+
 struct Inner {
     state: Mutex<State>,
     notify: Notify,
+    retry_delay: Duration,
 }
 
 #[derive(Default)]
@@ -43,16 +51,41 @@ struct State {
     missing: BTreeSet<PriceKey>,
     stale: BTreeSet<PriceKey>,
     in_flight: HashSet<PriceKey>,
+    /// Keys not to enqueue before the given time.
+    held_back: HashMap<PriceKey, Instant>,
+}
+
+impl Default for PriceQueue {
+    fn default() -> Self {
+        Self::with_retry_delay(RETRY_DELAY)
+    }
 }
 
 impl PriceQueue {
+    pub fn with_retry_delay(retry_delay: Duration) -> Self {
+        Self {
+            inner: Arc::new(Inner {
+                state: Mutex::default(),
+                notify: Notify::new(),
+                retry_delay,
+            }),
+        }
+    }
+
     pub fn enqueue(&self, items: impl IntoIterator<Item = (PriceKey, Priority)>) {
+        let now = Instant::now();
         let mut added = false;
         {
             let mut state = self.inner.state.lock().unwrap();
             for (key, priority) in items {
                 if state.in_flight.contains(&key) || state.missing.contains(&key) {
                     continue;
+                }
+                if let Some(&until) = state.held_back.get(&key) {
+                    if now < until {
+                        continue;
+                    }
+                    state.held_back.remove(&key);
                 }
                 added |= match priority {
                     Priority::Missing => {
@@ -91,6 +124,25 @@ impl PriceQueue {
         let external_ids = batch.iter().map(|key| key.external_id.clone()).collect();
         state.in_flight.extend(batch);
         Some((region, external_ids))
+    }
+
+    /// Holds back keys the provider did not answer, so they are not enqueued
+    /// again before the retry delay has passed. Call before `finish`.
+    pub fn retry_later(&self, region: &str, external_ids: &[String]) {
+        let until = Instant::now() + self.inner.retry_delay;
+        let mut state = self.inner.state.lock().unwrap();
+        // Expired entries are only dropped here and on enqueue; prune the
+        // rest now and then so the map cannot grow without bound.
+        state
+            .held_back
+            .retain(|_, &mut held_until| Instant::now() < held_until);
+        for external_id in external_ids {
+            let key = PriceKey {
+                region: region.to_owned(),
+                external_id: external_id.clone(),
+            };
+            state.held_back.insert(key, until);
+        }
     }
 
     /// Marks keys as no longer in flight, whether they succeeded or not.
@@ -170,6 +222,29 @@ mod tests {
         queue.finish(&region, &ids);
         queue.enqueue([(key("DE", "1"), Priority::Stale)]);
         assert!(!queue.is_empty());
+    }
+
+    #[test]
+    fn keys_held_back_are_not_enqueued_until_the_delay_passed() {
+        let queue = PriceQueue::default();
+        queue.enqueue([(key("DE", "1"), Priority::Missing)]);
+        let (region, ids) = queue.take_batch(10).unwrap();
+        queue.retry_later(&region, &ids);
+        queue.finish(&region, &ids);
+
+        queue.enqueue([(key("DE", "1"), Priority::Missing)]);
+        assert!(queue.is_empty());
+        // Other regions are separate keys.
+        queue.enqueue([(key("US", "1"), Priority::Missing)]);
+        assert_eq!(queue.take_batch(10), Some(("US".into(), vec!["1".into()])));
+    }
+
+    #[test]
+    fn held_back_keys_return_after_the_delay() {
+        let queue = PriceQueue::with_retry_delay(Duration::ZERO);
+        queue.retry_later("DE", &["1".into()]);
+        queue.enqueue([(key("DE", "1"), Priority::Stale)]);
+        assert_eq!(queue.take_batch(10), Some(("DE".into(), vec!["1".into()])));
     }
 
     #[test]

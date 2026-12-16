@@ -1,4 +1,4 @@
-import { useCallback, useState, type FormEvent } from "react";
+import { useCallback, useState, type SubmitEvent } from "react";
 import { errorMessage } from "../lib/errors";
 import type { Member } from "../types";
 
@@ -12,7 +12,7 @@ export function useJoin(
   const [error, setError] = useState<string | null>(null);
 
   const submit = useCallback(
-    async (event: FormEvent) => {
+    async (event: SubmitEvent<HTMLFormElement>) => {
       event.preventDefault();
       setSubmitting(true);
       setError(null);

@@ -73,7 +73,7 @@ export function regionOptions(current: string): { code: string; label: string }[
 /** The country of the browser's preferred language, e.g. "de-AT" → AT, "de" → DE. */
 export function browserRegion(): string {
   const valid = new Set(allRegions().map((r) => r.code));
-  const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const languages = navigator.languages.length > 0 ? navigator.languages : [navigator.language];
   for (const language of languages) {
     try {
       const region = new Intl.Locale(language).maximize().region;

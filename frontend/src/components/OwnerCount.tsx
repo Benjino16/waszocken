@@ -14,6 +14,8 @@ export function OwnerCount({ owned, total, ownerNames }: Props) {
   return (
     <span
       className="group relative inline-flex items-center gap-1 rounded text-sm whitespace-nowrap text-muted tabular-nums"
+      // Focusable so keyboard and touch users can open the owners tooltip.
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={hasOwners ? 0 : undefined}
       aria-describedby={hasOwners ? tooltipId : undefined}
     >

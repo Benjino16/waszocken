@@ -23,6 +23,7 @@ export function useRemovedEntries(token: string, onRestored: () => void) {
 
   useEffect(() => {
     const controller = new AbortController();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data from the server
     void load(controller.signal);
     return () => controller.abort();
   }, [load]);

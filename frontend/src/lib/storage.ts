@@ -85,6 +85,7 @@ export function storedLists(): (StoredList & { localId: string })[] {
 
 /** Forgets a list on this browser; the list itself is not touched. */
 export function forgetList(localId: string): void {
+  // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- the store is a plain record keyed by id
   delete store()[localId];
   persist();
 }
@@ -101,6 +102,8 @@ export function getStoredList(token: string): Partial<StoredList> {
 
 export function updateStoredList(token: string, changes: Partial<Omit<StoredList, "token">>): void {
   const id = rememberList(token);
-  store()[id] = { ...store()[id]!, ...changes };
+  const list = store()[id];
+  if (!list) return; // rememberList has just stored it
+  store()[id] = { ...list, ...changes };
   persist();
 }

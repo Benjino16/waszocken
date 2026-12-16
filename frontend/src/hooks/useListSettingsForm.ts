@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type SubmitEvent } from "react";
 import { errorMessage } from "../lib/errors";
 import type { List, ListChanges } from "../types";
 
@@ -22,7 +22,7 @@ export function useListSettingsForm(
   const dirty = name.trim() !== list.name || region !== list.region;
 
   const submit = useCallback(
-    async (event: FormEvent) => {
+    async (event: SubmitEvent<HTMLFormElement>) => {
       event.preventDefault();
       setSaving(true);
       setError(null);

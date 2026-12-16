@@ -1,4 +1,4 @@
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import type { ManualEntryDraft } from "../types";
 import { Button } from "./Button";
 import { ErrorBanner } from "./ErrorBanner";
@@ -18,7 +18,7 @@ interface Props {
   error: string | null;
   submitting: boolean;
   canSubmit: boolean;
-  onSubmit: (event: FormEvent) => void;
+  onSubmit: (event: SubmitEvent<HTMLFormElement>) => void;
   onCancel: () => void;
 }
 

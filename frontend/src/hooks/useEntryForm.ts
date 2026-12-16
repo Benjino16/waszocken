@@ -1,4 +1,4 @@
-import { useCallback, useState, type FormEvent } from "react";
+import { useCallback, useState, type SubmitEvent } from "react";
 import { EMPTY_DRAFT } from "../lib/entryDraft";
 import { errorMessage } from "../lib/errors";
 import { previewableUrl } from "../lib/url";
@@ -32,7 +32,7 @@ export function useEntryForm(
   }, []);
 
   const submit = useCallback(
-    async (event: FormEvent) => {
+    async (event: SubmitEvent<HTMLFormElement>) => {
       event.preventDefault();
       setSubmitting(true);
       setError(null);

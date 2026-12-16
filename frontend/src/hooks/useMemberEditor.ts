@@ -1,4 +1,4 @@
-import { useCallback, useState, type FormEvent } from "react";
+import { useCallback, useState, type SubmitEvent } from "react";
 import { errorMessage } from "../lib/errors";
 import type { Member } from "../types";
 
@@ -47,7 +47,7 @@ export function useMemberEditor(
   }, []);
 
   const submitRename = useCallback(
-    (event: FormEvent) => {
+    (event: SubmitEvent<HTMLFormElement>) => {
       event.preventDefault();
       if (editingId !== null) void run(editingId, () => rename(editingId, editName));
     },

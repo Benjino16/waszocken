@@ -15,9 +15,13 @@ export function formatDate(iso: string): string {
 /** Up to two initials, for covers and avatars without an image. */
 export function initials(text: string): string {
   const words = text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
-  return words
-    .slice(0, 2)
-    .map((word) => [...word.replace(/^[^\p{L}\p{N}]+/u, "")][0] ?? "")
-    .join("")
-    .toUpperCase();
+  return (
+    words
+      .slice(0, 2)
+      // First code point, so emoji and other astral characters stay whole.
+      // eslint-disable-next-line @typescript-eslint/no-misused-spread
+      .map((word) => [...word.replace(/^[^\p{L}\p{N}]+/u, "")][0] ?? "")
+      .join("")
+      .toUpperCase()
+  );
 }

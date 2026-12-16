@@ -11,6 +11,8 @@ export function useShareLink(link: string, title: string) {
   const share = useCallback(async () => {
     const touch = window.matchMedia("(pointer: coarse)").matches;
     const data = { title, text: `What are we playing? Vote on “${title}”:`, url: link };
+    // Typed as always present, but missing in e.g. Firefox on desktop.
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (touch && navigator.canShare?.(data)) {
       try {
         await navigator.share(data);

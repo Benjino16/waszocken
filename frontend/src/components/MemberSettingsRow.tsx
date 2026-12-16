@@ -1,5 +1,5 @@
 import { Pencil, Trash2 } from "lucide-react";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import type { Member } from "../types";
 import { Avatar } from "./Avatar";
 import { Button } from "./Button";
@@ -12,7 +12,7 @@ interface Props {
   editName: string;
   onEditNameChange: (name: string) => void;
   onStartEdit: () => void;
-  onSubmitRename: (event: FormEvent) => void;
+  onSubmitRename: (event: SubmitEvent<HTMLFormElement>) => void;
   onAskRemove: () => void;
   onConfirmRemove: () => void;
   onCancel: () => void;

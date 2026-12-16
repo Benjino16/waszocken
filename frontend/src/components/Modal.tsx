@@ -16,6 +16,9 @@ export function Modal({ open, title, onClose, wide = false, children }: Props) {
   const ref = useModalDialog(open);
 
   return (
+    // Clicks on the backdrop close the dialog; keyboard users have Escape,
+    // which <dialog> handles itself.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={ref}
       aria-label={title}

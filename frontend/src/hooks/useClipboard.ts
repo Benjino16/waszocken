@@ -34,6 +34,7 @@ async function writeText(text: string): Promise<boolean> {
     document.body.appendChild(textarea);
     textarea.select();
     try {
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- the only way without the Clipboard API
       return document.execCommand("copy");
     } catch {
       return false;

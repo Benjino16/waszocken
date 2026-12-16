@@ -18,10 +18,13 @@ export function useGameSearch(token: string) {
   const cache = useRef(new Map<string, GameSummary[]>());
 
   const trimmed = query.trim();
+  // Counts code points, so "日本" counts as two characters, not as UTF-16 units.
+  // eslint-disable-next-line @typescript-eslint/no-misused-spread
   const searchable = [...trimmed].length >= MIN_QUERY_LEN;
   const debounced = useDebouncedValue(searchable ? trimmed : "", DEBOUNCE_MS);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data from the server
     setError(null);
     if (!debounced) {
       setResults([]);
@@ -44,7 +47,7 @@ export function useGameSearch(token: string) {
         cache.current.set(key, games);
         setResults(games);
       })
-      .catch((err) => {
+      .catch((err: unknown) => {
         if (!isAbort(err)) setError(errorMessage(err));
       })
       .finally(() => {

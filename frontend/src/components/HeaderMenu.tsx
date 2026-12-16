@@ -2,7 +2,7 @@ import { Check, Menu, Settings, Share2, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ThemeState } from "../types";
 import { Avatar } from "./Avatar";
-import { themeDisplay } from "./ThemeToggle";
+import { themeDisplay } from "./themeDisplay";
 
 interface Props {
   memberName: string;

@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { Button } from "./Button";
 import { ErrorBanner } from "./ErrorBanner";
 import { Select } from "./Select";
@@ -16,7 +16,7 @@ interface Props {
   saving: boolean;
   saved: boolean;
   canSubmit: boolean;
-  onSubmit: (event: FormEvent) => void;
+  onSubmit: (event: SubmitEvent<HTMLFormElement>) => void;
 }
 
 export function ListSettingsForm({

@@ -37,6 +37,7 @@ export function useEntries(token: string, memberId: number) {
   }, [token]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data from the server
     void load();
   }, [load]);
 

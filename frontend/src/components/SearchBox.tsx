@@ -35,6 +35,8 @@ export function SearchBox({
   onCreateManual,
 }: Props) {
   return (
+    // Only catches focus leaving and Escape from the input and results inside.
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div
       className="relative"
       onBlur={(e) => {

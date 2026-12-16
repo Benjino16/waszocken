@@ -16,12 +16,14 @@ export function useReorderAnimation(keys: readonly number[]) {
   const lastOrder = useRef(order);
 
   // Measured while rendering, the only point where the DOM still shows the old order.
+  /* eslint-disable react-hooks/refs -- deliberate, see above; nothing rendered depends on it */
   if (order !== lastOrder.current) {
     lastOrder.current = order;
     before.current = new Map(
       [...nodes.current].map(([key, node]) => [key, node.getBoundingClientRect()]),
     );
   }
+  /* eslint-enable react-hooks/refs */
 
   useLayoutEffect(() => {
     const rects = before.current;

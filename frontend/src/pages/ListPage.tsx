@@ -96,8 +96,10 @@ export function ListPage({
           error={search.error}
           listedIds={listedIds}
           addingId={games.addingId}
-          onSelect={async (game) => {
-            if (await games.addGame(game.external_id)) search.reset();
+          onSelect={(game) => {
+            void games.addGame(game.external_id).then((added) => {
+              if (added) search.reset();
+            });
           }}
           onCreateManual={() => create.open({ title: search.query.trim() })}
         />

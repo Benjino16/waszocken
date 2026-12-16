@@ -1,16 +1,9 @@
-import { Monitor, Moon, Sun } from "lucide-react";
 import type { ThemeState } from "../types";
+import { themeDisplay } from "./themeDisplay";
 
 interface Props {
   theme: ThemeState;
   onStep: () => void;
-}
-
-/** Icon and wording for the current theme, shared with the header menu. */
-export function themeDisplay(theme: ThemeState) {
-  const Icon = theme.mode === "system" ? Monitor : theme.mode === "dark" ? Moon : Sun;
-  const label = theme.mode === "system" ? `system (${theme.theme})` : theme.mode;
-  return { Icon, label };
 }
 
 /** Shows the current theme; each click moves on (system → other → picked → system). */

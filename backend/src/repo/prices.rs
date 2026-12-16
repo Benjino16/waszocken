@@ -114,3 +114,16 @@ pub async fn upsert(
     .await?;
     Ok(())
 }
+
+/// Deletes prices that no active entry of a list in the same region uses (UC-25).
+pub async fn delete_orphaned(db: impl SqliteExecutor<'_>) -> sqlx::Result<u64> {
+    let result = sqlx::query!(
+        "DELETE FROM game_prices AS p WHERE NOT EXISTS (
+           SELECT 1 FROM entries e JOIN lists l ON l.id = e.list_id
+           WHERE e.provider = p.provider AND e.external_id = p.external_id
+             AND e.removed_at IS NULL AND l.region = p.region)"
+    )
+    .execute(db)
+    .await?;
+    Ok(result.rows_affected())
+}

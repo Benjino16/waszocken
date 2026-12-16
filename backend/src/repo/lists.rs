@@ -84,3 +84,12 @@ pub async fn update(
     .fetch_one(db)
     .await
 }
+
+/// Deletes lists without activity since `before` (UC-25). Members, entries,
+/// votes and ownerships go with them via `ON DELETE CASCADE`.
+pub async fn delete_inactive(db: impl SqliteExecutor<'_>, before: i64) -> sqlx::Result<u64> {
+    let result = sqlx::query!("DELETE FROM lists WHERE last_activity_at < ?", before)
+        .execute(db)
+        .await?;
+    Ok(result.rows_affected())
+}

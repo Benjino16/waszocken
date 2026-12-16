@@ -19,7 +19,7 @@ use crate::{
     app::AppState,
     config::{Config, ProviderKind},
     provider::{GameProvider, mock::MockProvider, steam::SteamProvider},
-    worker::{price_queue::PriceQueue, prices::PriceWorker},
+    worker::{maintenance::MaintenanceWorker, price_queue::PriceQueue, prices::PriceWorker},
 };
 
 #[tokio::main]
@@ -42,6 +42,7 @@ async fn main() -> anyhow::Result<()> {
     tracing::info!("using {:?} provider", config.provider);
     let price_queue = PriceQueue::default();
     tokio::spawn(PriceWorker::new(db.clone(), provider.clone(), price_queue.clone()).run());
+    tokio::spawn(MaintenanceWorker::new(db.clone(), config.backup_dir, config.backup_keep).run());
 
     let state = AppState {
         db,

@@ -1,4 +1,4 @@
-use std::net::SocketAddr;
+use std::{net::SocketAddr, path::PathBuf};
 
 use anyhow::Context;
 use axum::http::HeaderName;
@@ -11,6 +11,10 @@ pub struct Config {
     /// If unset, the peer address of the connection is used.
     pub client_ip_header: Option<HeaderName>,
     pub provider: ProviderKind,
+    /// Where the daily backups go (UC-26).
+    pub backup_dir: PathBuf,
+    /// How many daily backups to keep, at least 1.
+    pub backup_keep: usize,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -39,11 +43,25 @@ impl Config {
             Ok(other) => anyhow::bail!("invalid PROVIDER {other:?}, expected steam or mock"),
         };
 
+        let backup_dir = std::env::var("BACKUP_DIR")
+            .unwrap_or_else(|_| "data/backups".into())
+            .into();
+        let backup_keep = match std::env::var("BACKUP_KEEP") {
+            Ok(value) => value
+                .parse()
+                .ok()
+                .filter(|&keep: &usize| keep >= 1)
+                .with_context(|| format!("invalid BACKUP_KEEP {value:?}, expected at least 1"))?,
+            Err(_) => 7,
+        };
+
         Ok(Self {
             database_url,
             bind_addr,
             client_ip_header,
             provider,
+            backup_dir,
+            backup_keep,
         })
     }
 }

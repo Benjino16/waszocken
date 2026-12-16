@@ -1,4 +1,5 @@
 mod config;
+mod db;
 mod error;
 
 use tracing_subscriber::EnvFilter;
@@ -13,7 +14,10 @@ async fn main() -> anyhow::Result<()> {
         )
         .init();
 
-    let _config = Config::from_env()?;
+    let config = Config::from_env()?;
+
+    let db = db::connect(&config.database_url).await?;
+    db::MIGRATOR.run(&db).await?;
 
     Ok(())
 }

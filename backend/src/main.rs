@@ -2,6 +2,7 @@ mod config;
 mod db;
 mod domain;
 mod error;
+mod repo;
 
 use tracing_subscriber::EnvFilter;
 

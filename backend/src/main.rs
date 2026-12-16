@@ -1,5 +1,6 @@
 mod config;
 mod db;
+mod domain;
 mod error;
 
 use tracing_subscriber::EnvFilter;

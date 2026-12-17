@@ -13,9 +13,9 @@ export function VoteIcon({
   if (value === 1) return <ThumbsUp aria-hidden fill="currentColor" className={className} />;
   // The right thumb is darkened and sits behind the left one so the overlapping filled shapes stay apart.
   return (
-    <span aria-hidden className="isolate inline-flex -space-x-2">
+    <span aria-hidden className="isolate inline-flex -space-x-2.5">
       <ThumbsUp fill="currentColor" className={`${className} relative z-10`} />
-      <ThumbsUp fill="currentColor" className={`${className} brightness-50`} />
+      <ThumbsUp fill="currentColor" className={`${className} -translate-y-0.5 brightness-50`} />
     </span>
   );
 }

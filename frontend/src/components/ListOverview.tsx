@@ -33,7 +33,6 @@ export function ListOverview({ open, played, onSelect, framed = true }: Props) {
               key={game.id}
               title={game.title}
               rank={index + 1}
-              score={game.score}
               onSelect={() => onSelect(game.id)}
             />
           ))}
@@ -47,12 +46,7 @@ export function ListOverview({ open, played, onSelect, framed = true }: Props) {
           </h3>
           <ul className="flex flex-col opacity-75">
             {played.map((game) => (
-              <OverviewItem
-                key={game.id}
-                title={game.title}
-                score={game.score}
-                onSelect={() => onSelect(game.id)}
-              />
+              <OverviewItem key={game.id} title={game.title} onSelect={() => onSelect(game.id)} />
             ))}
           </ul>
         </>
